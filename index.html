@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crowned Crane Capital — Invest in Rwanda's Growth</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0A0A0A;
+      --ink-70: rgba(10,10,10,0.70);
+      --ink-55: rgba(10,10,10,0.55);
+      --ink-40: rgba(10,10,10,0.40);
+      --ink-25: rgba(10,10,10,0.25);
+      --ink-12: rgba(10,10,10,0.12);
+      --ink-06: rgba(10,10,10,0.06);
+      --paper: #FFFFFF;
+      --paper-soft: #FAFAFA;
+      --cream: #FAF6F1;
+      --accent: #C8102E;
+      --hero-bg: #8B3A2F;
+      --hero-text: #FFFFFF;
+      --dark-bg: #1A1A1A;
+      --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+      --sans: 'Space Grotesk', 'Helvetica Neue', Helvetica, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--ink);
+      background: var(--paper);
+      overflow-x: hidden;
+    }
+    button { font-family: inherit; cursor: pointer; border: 0; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── animations ── */
+    @keyframes cc-fade-up {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cc-fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes cc-hero-card {
+      from { opacity: 0; transform: translateY(60px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cc-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── shared ── */
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-55);
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 56px;
+      padding: 0 36px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 200ms ease,
+                  background 180ms ease;
+    }
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .pill-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: none;
+      transition-duration: 80ms;
+    }
+    .pill-btn--solid {
+      background: var(--ink);
+      color: #fff;
+    }
+    .pill-btn--outline {
+      background: transparent;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+    }
+    .pill-btn--outline-light {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+    }
+    .pill-btn--outline-light:hover {
+      border-color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ═══════════════════════ NAV ═══════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--paper);
+      transition: box-shadow 300ms ease;
+    }
+    .nav.scrolled {
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+    .nav__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav__left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav__logo {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-right: 28px;
+    }
+    .nav__tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink-70);
+      background: transparent;
+      border-radius: 8px;
+      transition: color 150ms ease;
+    }
+    .nav__tab:hover,
+    .nav__tab--active {
+      color: var(--ink);
+    }
+    .nav__tab--active {
+      font-weight: 500;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+    .nav__tab svg {
+      width: 10px;
+      height: 10px;
+      transition: transform 250ms cubic-bezier(0.16,1,0.3,1);
+    }
+    .nav__tab--active svg {
+      transform: rotate(180deg);
+    }
+    .nav__right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav__link {
+      font-size: 14px;
+      color: var(--ink-70);
+      padding: 8px 12px;
+      transition: color 150ms ease;
+    }
+    .nav__link:hover { color: var(--ink); }
+    .nav__btn {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .nav__btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .nav__btn--outline {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .nav__btn--solid {
+      background: var(--ink);
+      color: #fff;
+    }
+    .nav__rule {
+      height: 1px;
+      background: var(--ink-06);
+    }
+
+    /* ── dropdown mega-menu ── */
+    .nav__dropdown-wrap {
+      position: relative;
+    }
+    .nav__dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--paper);
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 350ms cubic-bezier(0.16,1,0.3,1),
+                  opacity 250ms ease;
+    }
+    .nav__dropdown--open {
+      max-height: 420px;
+      opacity: 1;
+    }
+    .nav__dropdown-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0;
+      padding: 32px 0 40px;
+    }
+    .nav__dropdown-featured {
+      padding-right: 60px;
+      border-right: 1px solid var(--ink-06);
+    }
+    .nav__dropdown-featured-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .nav__dropdown-featured-title svg {
+      width: 16px;
+      height: 16px;
+    }
+    .nav__dropdown-featured-sub {
+      font-size: 14px;
+      color: var(--ink-55);
+    }
+    .nav__dropdown-cols {
+      display: flex;
+      gap: 60px;
+      padding: 0 60px;
+    }
+    .nav__dropdown-col-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ink-06);
+    }
+    .nav__dropdown-col-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 12px;
+    }
+    .nav__dropdown-col-list a {
+      font-size: 14px;
+      color: var(--ink-70);
+      padding: 4px 0;
+      display: block;
+      transition: color 150ms ease;
+    }
+    .nav__dropdown-col-list a:hover { color: var(--ink); }
+    .nav__dropdown-cta {
+      padding-left: 48px;
+      border-left: 1px solid var(--ink-06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 200px;
+    }
+    .nav__dropdown-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .nav__dropdown-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .nav__dropdown-cta-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+    .nav__dropdown-cta-link {
+      font-size: 13px;
+      color: var(--ink-55);
+      padding: 2px 0;
+      transition: color 150ms ease;
+    }
+    .nav__dropdown-cta-link:hover { color: var(--ink); }
+    .nav__overlay {
+      position: fixed;
+      inset: 0;
+      top: 64px;
+      background: rgba(0,0,0,0.12);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms ease;
+      z-index: -1;
+    }
+    .nav__overlay--visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ═══════════════════════ QR / DOWNLOAD ═══════════════════════ */
+    .hero__app-card {
+      background: var(--cream);
+      border: none;
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      animation: cc-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) 550ms both;
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .hero__app-card-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 20px 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .hero__app-card-toggle:hover { background: rgba(0,0,0,0.02); }
+    .hero__app-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--ink);
+      pointer-events: none;
+    }
+    .hero__app-card-chevron {
+      width: 20px;
+      height: 20px;
+      transition: transform 300ms cubic-bezier(0.16,1,0.3,1);
+      flex-shrink: 0;
+      color: var(--ink-40);
+    }
+    .hero__app-card--open .hero__app-card-chevron {
+      transform: rotate(180deg);
+    }
+    .hero__app-card-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 400ms cubic-bezier(0.16,1,0.3,1),
+                  padding 300ms ease;
+      padding: 0 28px;
+    }
+    .hero__app-card--open .hero__app-card-body {
+      max-height: 500px;
+      padding: 0 28px 24px;
+    }
+    .hero__app-card-desc {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink-55);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .hero__download {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .hero__qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .hero__qr-box {
+      width: 160px;
+      height: 160px;
+      border-radius: 14px;
+      border: none;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .hero__qr-box img {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+    .hero__qr-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-40);
+    }
+    .hero__steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .hero__step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .hero__step strong {
+      font-family: var(--sans-bold);
+      font-size: 13px;
+    }
+    .hero__step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .hero__badges {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .hero__badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px 0 10px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-family: var(--sans);
+      font-weight: 500;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      white-space: nowrap;
+    }
+    .hero__badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    /* ═══════════════════════ HERO ═══════════════════════ */
+    .hero {
+      background: var(--hero-bg);
+      padding: 140px 0 0;
+      text-align: center;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--hero-text);
+    }
+    .hero__headline {
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+      color: var(--hero-text);
+      max-width: 900px;
+      margin: 0 auto 24px;
+      animation: cc-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+    }
+    .hero__sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      line-height: 1.5;
+      animation: cc-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
+    }
+    .hero__cta {
+      animation: cc-fade-up 700ms cubic-bezier(0.16, 1, 0.3, 1) 550ms both;
+      margin-bottom: 64px;
+    }
+    .hero__device {
+      width: 360px;
+      max-width: 90vw;
+      background: var(--cream);
+      border-radius: 36px 36px 0 0;
+      box-shadow: 0 -10px 60px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.1);
+      overflow: hidden;
+      margin: 0 auto;
+      animation: cc-hero-card 800ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
+    }
+    .hero__device-inner {
+      padding: 32px 28px 0;
+    }
+    .hero__device-bar {
+      width: 100px;
+      height: 28px;
+      background: var(--ink);
+      border-radius: 16px;
+      margin: 0 auto 28px;
+    }
+    .hero__device-eyebrow {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-40);
+      margin-bottom: 12px;
+    }
+    .hero__device-amount {
+      font-size: 56px;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 0.9;
+      color: var(--ink);
+      font-feature-settings: 'tnum';
+      margin-bottom: 8px;
+    }
+    .hero__device-amount span {
+      font-size: 22px;
+      color: var(--ink-40);
+      margin-left: 6px;
+    }
+    .hero__device-change {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-55);
+      margin-bottom: 36px;
+    }
+    .hero__device-change em {
+      font-style: normal;
+      color: #2E7D32;
+      margin-right: 6px;
+    }
+    .hero__device-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(200,16,46,0.2);
+    }
+    .hero__device-row {
+      display: flex;
+      gap: 10px;
+      padding-bottom: 24px;
+    }
+    .hero__device-ghost {
+      flex: 1;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--ink-06);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ═══════════════════════ SECTION 2: CONNECT ═══════════════════════ */
+    .connect {
+      padding: 120px 0;
+      background: var(--paper);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .connect__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .connect__content {
+      max-width: 480px;
+    }
+    .connect__headline {
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+      margin-bottom: 28px;
+    }
+    .connect__body {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-70);
+      margin-bottom: 40px;
+      max-width: 400px;
+    }
+    .connect__phone {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .connect__phone-frame {
+      width: 320px;
+      background: var(--cream);
+      border-radius: 32px;
+      border: 1px solid var(--ink-06);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.08), 0 10px 24px rgba(0,0,0,0.04);
+      overflow: hidden;
+      animation: cc-float 6s ease-in-out infinite;
+    }
+    .connect__phone-bar {
+      width: 90px;
+      height: 24px;
+      background: var(--ink);
+      border-radius: 12px;
+      margin: 14px auto 0;
+    }
+    .connect__phone-content {
+      padding: 24px 22px;
+    }
+    .connect__fund-card {
+      border: 1px solid var(--ink-06);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 12px;
+      background: var(--paper);
+    }
+    .connect__fund-name {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .connect__fund-meta {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-55);
+      margin-bottom: 16px;
+    }
+    .connect__fund-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .connect__fund-stat-label {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-40);
+      margin-bottom: 4px;
+    }
+    .connect__fund-stat-value {
+      font-size: 16px;
+      font-weight: 500;
+      font-feature-settings: 'tnum';
+    }
+    .connect__progress {
+      margin-top: 14px;
+      height: 3px;
+      background: var(--ink-06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .connect__progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    /* ═══════════════════════ SECTION 3: CASE STUDY ═══════════════════════ */
+    .casestudy {
+      background: var(--dark-bg);
+      color: #fff;
+      padding: 120px 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+    .casestudy__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .casestudy__content {
+      max-width: 440px;
+    }
+    .casestudy__label {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 4px;
+      font-style: italic;
+    }
+    .casestudy__headline {
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+      margin-bottom: 28px;
+    }
+    .casestudy__body {
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 40px;
+      max-width: 380px;
+    }
+    .casestudy__card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    }
+    .casestudy__card-image {
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(135deg, #2A5934 0%, #1A3A22 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .casestudy__card-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 9px);
+    }
+    .casestudy__card-image-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      position: relative;
+      z-index: 1;
+    }
+    .casestudy__card-body {
+      padding: 28px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.85) 100%);
+      backdrop-filter: blur(12px);
+    }
+    .casestudy__card-arrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .casestudy__card-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+    .casestudy__card-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .casestudy__card-logo-text {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .casestudy__card-amount {
+      font-size: 52px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 20px;
+      font-feature-settings: 'tnum';
+    }
+    .casestudy__card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: transparent;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 200ms ease, border-color 200ms ease;
+    }
+    .casestudy__card-cta:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    /* ═══════════════════════ FOOTER ═══════════════════════ */
+    .footer {
+      background: var(--paper-soft);
+      border-top: 1px solid var(--ink-06);
+      padding: 60px 0 40px;
+    }
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .footer__brand {
+      max-width: 280px;
+    }
+    .footer__logo {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer__tagline {
+      font-size: 13px;
+      color: var(--ink-55);
+      line-height: 1.5;
+    }
+    .footer__links {
+      display: flex;
+      gap: 60px;
+    }
+    .footer__col-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-40);
+      margin-bottom: 16px;
+    }
+    .footer__col-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer__col-list a {
+      font-size: 14px;
+      color: var(--ink-70);
+      transition: color 180ms ease;
+    }
+    .footer__col-list a:hover {
+      color: var(--ink);
+    }
+    .footer__bottom {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--ink-06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-40);
+    }
+    .footer__bottom a {
+      color: var(--ink-55);
+      transition: color 150ms ease;
+    }
+    .footer__bottom a:hover { color: var(--ink); }
+    .footer__bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    /* ═══════════════════════ RESPONSIVE ═══════════════════════ */
+    @media (max-width: 900px) {
+      .connect__inner,
+      .casestudy__inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .connect__content,
+      .casestudy__content {
+        max-width: 100%;
+      }
+      .connect__phone-frame {
+        width: 280px;
+      }
+      .hero { padding-top: 120px; }
+      .connect,
+      .casestudy { padding: 80px 0; min-height: auto; }
+      .footer__inner { flex-direction: column; }
+      .footer__links { gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .nav__logo { font-size: 9px; letter-spacing: 0.08em; margin-right: 12px; }
+      .nav__link { display: none; }
+      .nav__tab { font-size: 12px; padding: 5px 8px; gap: 3px; }
+      .nav__tab svg { width: 8px; height: 8px; }
+      .nav__btn { height: 34px; padding: 0 14px; font-size: 11px; }
+      .nav__dropdown-inner { grid-template-columns: 1fr; gap: 24px; }
+      .nav__dropdown-featured { border-right: none; padding-right: 0; padding-bottom: 16px; border-bottom: 1px solid var(--ink-06); }
+      .nav__dropdown-cols { padding: 0; gap: 24px; }
+      .nav__dropdown-cta { padding-left: 0; border-left: none; padding-top: 16px; border-top: 1px solid var(--ink-06); min-width: 0; }
+      .nav__dropdown { max-height: 0; overflow-y: auto; }
+      .nav__dropdown--open { max-height: 70vh; }
+      .hero { padding-top: 100px; min-height: auto; }
+      .hero__headline { font-size: 40px; margin-bottom: 12px; }
+      .hero__sub { font-size: 15px; margin-bottom: 28px; }
+      .hero__app-card-toggle { padding: 16px 20px; }
+      .hero__app-card-body { padding: 0 20px; }
+      .hero__app-card--open .hero__app-card-body { padding: 0 20px 20px; }
+      .hero__download { flex-direction: column; align-items: center; gap: 20px; }
+      .hero__qr-box { width: 140px; height: 140px; }
+      .hero__steps { align-items: center; text-align: center; }
+      .hero__step { flex-direction: column; align-items: center; gap: 6px; }
+      .hero__badge { font-size: 11px; padding: 0 10px; height: 32px; }
+      .hero__device { width: 280px; }
+      .hero__device-amount { font-size: 44px; }
+      .hero__cta { margin-bottom: 40px; }
+      .connect__headline { font-size: 36px; }
+      .casestudy__headline { font-size: 40px; }
+      .casestudy__label { font-size: 28px; }
+      .pill-btn { height: 48px; padding: 0 24px; font-size: 14px; }
+      .footer__links { flex-wrap: wrap; gap: 24px; }
+      .footer__bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      .nav__logo { font-size: 8px; margin-right: 8px; }
+      .nav__tab { font-size: 11px; padding: 4px 6px; }
+      .nav__btn { height: 30px; padding: 0 10px; font-size: 10px; }
+      .hero__headline { font-size: 32px; }
+      .hero__device { width: 260px; }
+      .hero__device-amount { font-size: 36px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════ NAV ════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__dropdown-wrap" id="navWrap">
+      <div class="container nav__bar">
+        <div class="nav__left">
+          <a href="#" class="nav__logo">Crowned Crane Capital</a>
+          <button class="nav__tab" id="tabInvest" data-panel="invest">
+            Invest
+            <svg viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="nav__tab" id="tabVenture" data-panel="venture">
+            Venture
+            <svg viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="nav__tab" id="tabBusiness" data-panel="business">
+            Business
+            <svg viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="nav__right">
+          <a href="#" class="nav__link">About</a>
+          <a href="#" class="nav__btn nav__btn--outline">Log In</a>
+          <a href="#" class="nav__btn nav__btn--solid">Sign Up</a>
+        </div>
+      </div>
+      <div class="nav__rule"></div>
+
+      <!-- Invest dropdown -->
+      <div class="nav__dropdown" id="panelInvest">
+        <div class="container nav__dropdown-inner">
+          <div class="nav__dropdown-featured">
+            <div class="nav__dropdown-featured-title">
+              Invest
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="nav__dropdown-featured-sub">Invest in Rwanda's growth</div>
+          </div>
+          <div class="nav__dropdown-cols">
+            <div>
+              <div class="nav__dropdown-col-title">Funds</div>
+              <ul class="nav__dropdown-col-list">
+                <li><a href="#">Lifestyle Fund</a></li>
+                <li><a href="#">Made in Rwanda</a></li>
+                <li><a href="#">Visit Rwanda</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="nav__dropdown-col-title">Your Capital</div>
+              <ul class="nav__dropdown-col-list">
+                <li><a href="#">Portfolio</a></li>
+                <li><a href="#">Wallet</a></li>
+                <li><a href="#">Transfers</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="nav__dropdown-cta">
+            <a href="#" class="nav__dropdown-cta-btn">
+              Get Started
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="nav__dropdown-cta-btn">
+              How it works
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="nav__dropdown-cta-link">Payment Methods</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Venture dropdown -->
+      <div class="nav__dropdown" id="panelVenture">
+        <div class="container nav__dropdown-inner">
+          <div class="nav__dropdown-featured">
+            <div class="nav__dropdown-featured-title">
+              Venture Pipeline
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="nav__dropdown-featured-sub">The platform for all business</div>
+          </div>
+          <div class="nav__dropdown-cols">
+            <div>
+              <div class="nav__dropdown-col-title">Raise Capital</div>
+              <ul class="nav__dropdown-col-list">
+                <li><a href="#">Structured Capital</a></li>
+                <li><a href="#">Revenue Share</a></li>
+                <li><a href="#">Connect Company</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="nav__dropdown-col-title">Operations</div>
+              <ul class="nav__dropdown-col-list">
+                <li><a href="#">Reporting</a></li>
+                <li><a href="#">Compliance</a></li>
+                <li><a href="#">Impact Metrics</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="nav__dropdown-cta">
+            <a href="#" class="nav__dropdown-cta-btn">
+              Get Started
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="nav__dropdown-cta-btn">
+              Fees
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="nav__dropdown-cta-link">Requirements</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business dropdown (Syncabi) -->
+      <div class="nav__dropdown" id="panelBusiness">
+        <div class="container nav__dropdown-inner">
+          <div class="nav__dropdown-featured">
+            <div class="nav__dropdown-featured-title">
+              Syncabi
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="nav__dropdown-featured-sub">Software that runs your business</div>
+          </div>
+          <div class="nav__dropdown-cols">
+            <div>
+              <div class="nav__dropdown-col-title">Operate</div>
+              <ul class="nav__dropdown-col-list">
+                <li><a href="#">Inventory</a></li>
+                <li><a href="#">Point of Sale</a></li>
+                <li><a href="#">Invoicing</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="nav__dropdown-col-title">Prove It</div>
+              <ul class="nav__dropdown-col-list">
+                <li><a href="#">Financial Reports</a></li>
+                <li><a href="#">Tax Compliance</a></li>
+                <li><a href="#">Audit Trail</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="nav__dropdown-cta">
+            <a href="#" class="nav__dropdown-cta-btn">
+              Try Syncabi
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="nav__dropdown-cta-btn">
+              Pricing
+              <svg viewBox="0 0 16 16" fill="none"><path d="M4 8h8M9 5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="nav__dropdown-cta-link">For Accountants</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav__overlay" id="navOverlay"></div>
+  </nav>
+
+  <!-- ════════════════ HERO ════════════════ -->
+  <section class="hero">
+    <div class="container" style="display:flex;flex-direction:column;align-items:center;">
+      <h1 class="hero__headline">Invest in Rwanda's growth</h1>
+      <p class="hero__sub">Themed pools of capital backed by Crowned Crane. Access vetted funds and businesses building East Africa's future.</p>
+      <div class="hero__cta" style="display:flex;flex-direction:column;align-items:center;gap:24px;">
+        <div class="hero__app-card" id="appCard">
+          <button class="hero__app-card-toggle" id="appCardToggle" aria-expanded="false">
+            <div class="hero__app-card-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="1" width="14" height="22" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><line x1="12" y1="19" x2="12" y2="19.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Try the Mobile App</span>
+            </div>
+            <svg class="hero__app-card-chevron" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="hero__app-card-body">
+          <p class="hero__app-card-desc">Open Crowned Crane Capital on your phone via Expo Go — same WiFi network required.</p>
+          <div class="hero__download">
+            <div class="hero__qr-wrap">
+              <div class="hero__qr-box" id="qrBox">
+                <img id="qrImg" alt="QR Code — Scan to open in Expo Go" style="width:100%;height:100%;image-rendering:pixelated;" />
+              </div>
+              <span class="hero__qr-label">Scan with your camera</span>
+            </div>
+            <div class="hero__steps">
+              <div class="hero__step">
+                <span class="hero__step-num">1</span>
+                <div>
+                  <strong>Install Expo Go</strong>
+                  <div class="hero__badges">
+                    <a href="https://apps.apple.com/app/expo-go/id982107779" target="_blank" rel="noopener" class="hero__badge">
+                      <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M14.94 10.45c-.03-2.68 2.19-3.97 2.29-4.03-1.25-1.83-3.19-2.08-3.88-2.11-1.65-.17-3.22.97-4.06.97-.84 0-2.14-.95-3.51-.92-1.81.03-3.47 1.05-4.4 2.67-1.88 3.26-.48 8.08 1.35 10.72.89 1.29 1.96 2.74 3.36 2.69 1.35-.05 1.86-.87 3.49-.87 1.63 0 2.1.87 3.53.84 1.45-.02 2.38-1.31 3.26-2.61 1.03-1.5 1.45-2.95 1.48-3.03-.03-.01-2.84-1.09-2.87-4.32z" fill="#fff"/><path d="M12.24 2.8c.74-.9 1.24-2.14 1.11-3.38-1.07.04-2.37.71-3.14 1.61-.69.8-1.29 2.07-1.13 3.29 1.19.09 2.41-.6 3.16-1.52z" fill="#fff"/></svg>
+                      <span>App Store</span>
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=host.exp.exponent" target="_blank" rel="noopener" class="hero__badge">
+                      <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M1.13 1.02c-.2.22-.32.56-.32 1v13.96c0 .44.12.78.33 1l.05.05 7.82-7.82v-.18L1.18.97l-.05.05z" fill="#4285F4"/><path d="M11.62 11.82L9.01 9.21v-.18l2.61-2.61.06.03 3.09 1.76c.88.5.88 1.32 0 1.82l-3.09 1.76-.06.03z" fill="#FBBC04"/><path d="M11.68 11.79L9.01 9.12 1.13 17c.29.31.77.35 1.32.04l9.23-5.25" fill="#EA4335"/><path d="M11.68 6.45L2.45 1.2C1.9.89 1.42.93 1.13 1.24L9.01 9.12l2.67-2.67z" fill="#34A853"/></svg>
+                      <span>Google Play</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="hero__step">
+                <span class="hero__step-num">2</span>
+                <div><strong>Scan the QR code</strong><br><span style="color:var(--ink-40);font-size:12px;">Use your phone camera or Expo Go's scanner</span></div>
+              </div>
+              <div class="hero__step">
+                <span class="hero__step-num">3</span>
+                <div><strong>Explore the app</strong><br><span style="color:var(--ink-40);font-size:12px;">Capital, Venture funds, MTN MoMo payments</span></div>
+              </div>
+            </div>
+          </div>
+          </div><!-- /hero__app-card-body -->
+        </div>
+      </div>
+    </div>
+    <div class="hero__device">
+      <div class="hero__device-inner">
+        <div class="hero__device-bar"></div>
+        <div class="hero__device-eyebrow">Your capital · RWF</div>
+        <div class="hero__device-amount">12.45<span>M</span></div>
+        <div class="hero__device-change"><em>↑ 8.2%</em> this year</div>
+        <button class="hero__device-btn">Add money</button>
+        <div class="hero__device-row">
+          <button class="hero__device-ghost">Move</button>
+          <button class="hero__device-ghost">Withdraw</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SECTION 2: CONNECT ════════════════ -->
+  <section class="connect">
+    <div class="container connect__inner">
+      <div class="connect__content">
+        <h2 class="connect__headline reveal">Connect your company</h2>
+        <p class="connect__body reveal reveal-delay-1">
+          Bring your business onto the Crowned Crane platform. Access structured capital from diaspora and local investors, backed by operational support and transparent reporting.
+        </p>
+        <button class="pill-btn pill-btn--outline reveal reveal-delay-2">Connect your company</button>
+      </div>
+      <div class="connect__phone reveal reveal-delay-2">
+        <div class="connect__phone-frame">
+          <div class="connect__phone-bar"></div>
+          <div class="connect__phone-content">
+            <!-- Fund card 1 -->
+            <div class="connect__fund-card">
+              <div class="connect__fund-name">Lifestyle Fund</div>
+              <div class="connect__fund-meta">Fund · Lifestyle · Rwanda</div>
+              <div class="connect__fund-stats">
+                <div>
+                  <div class="connect__fund-stat-label">Projected yield</div>
+                  <div class="connect__fund-stat-value">10%</div>
+                </div>
+                <div>
+                  <div class="connect__fund-stat-label">Capital needed</div>
+                  <div class="connect__fund-stat-value">RWF 600M</div>
+                </div>
+              </div>
+              <div class="connect__progress">
+                <div class="connect__progress-fill" style="width:58%"></div>
+              </div>
+            </div>
+            <!-- Fund card 2 -->
+            <div class="connect__fund-card">
+              <div class="connect__fund-name">Made in Rwanda</div>
+              <div class="connect__fund-meta">Fund · Manufacturing · Rwanda</div>
+              <div class="connect__fund-stats">
+                <div>
+                  <div class="connect__fund-stat-label">Projected yield</div>
+                  <div class="connect__fund-stat-value">11%</div>
+                </div>
+                <div>
+                  <div class="connect__fund-stat-label">Capital needed</div>
+                  <div class="connect__fund-stat-value">RWF 720M</div>
+                </div>
+              </div>
+              <div class="connect__progress">
+                <div class="connect__progress-fill" style="width:41%"></div>
+              </div>
+            </div>
+            <!-- Fund card 3 -->
+            <div class="connect__fund-card" style="margin-bottom:0;">
+              <div class="connect__fund-name">Visit Rwanda</div>
+              <div class="connect__fund-meta">Fund · Hospitality & Service</div>
+              <div class="connect__fund-stats">
+                <div>
+                  <div class="connect__fund-stat-label">Projected yield</div>
+                  <div class="connect__fund-stat-value">13%</div>
+                </div>
+                <div>
+                  <div class="connect__fund-stat-label">Capital needed</div>
+                  <div class="connect__fund-stat-value">RWF 540M</div>
+                </div>
+              </div>
+              <div class="connect__progress">
+                <div class="connect__progress-fill" style="width:68%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SECTION 3: CASE STUDY ════════════════ -->
+  <section class="casestudy">
+    <div class="container casestudy__inner">
+      <div class="casestudy__content">
+        <div class="casestudy__label reveal">Efferently</div>
+        <h2 class="casestudy__headline reveal reveal-delay-1">Certified</h2>
+        <p class="casestudy__body reveal reveal-delay-2">
+          See how Blessed Dairy scaled production across the Eastern Province with structured capital from Crowned Crane's Made in Rwanda Fund.
+        </p>
+        <button class="pill-btn pill-btn--outline-light reveal reveal-delay-3">Blessed Dairy case study</button>
+      </div>
+      <div class="casestudy__card reveal reveal-delay-2">
+        <div class="casestudy__card-image">
+          <span class="casestudy__card-image-text">Blessed Dairy · Eastern Province</span>
+        </div>
+        <div class="casestudy__card-body">
+          <div class="casestudy__card-arrow">
+            <svg viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Check out</span>
+          </div>
+          <div class="casestudy__card-logo">
+            <span class="casestudy__card-logo-text">BD</span>
+          </div>
+          <div class="casestudy__card-amount">RWF 84M</div>
+          <button class="casestudy__card-cta">Get Paid</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__logo">Crowned Crane Capital</div>
+          <p class="footer__tagline">Investing in Rwanda's fastest-growing businesses. Access vetted funds backed by operational support and transparent reporting.</p>
+        </div>
+        <div class="footer__links">
+          <div>
+            <div class="footer__col-title">Invest</div>
+            <ul class="footer__col-list">
+              <li><a href="#">Lifestyle Fund</a></li>
+              <li><a href="#">Made in Rwanda</a></li>
+              <li><a href="#">Visit Rwanda</a></li>
+              <li><a href="#">For You</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer__col-title">Business</div>
+            <ul class="footer__col-list">
+              <li><a href="#">Syncabi</a></li>
+              <li><a href="#">Inventory</a></li>
+              <li><a href="#">Invoicing</a></li>
+              <li><a href="#">Compliance</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer__col-title">Company</div>
+            <ul class="footer__col-list">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer__col-title">Support</div>
+            <ul class="footer__col-list">
+              <li><a href="#">Help centre</a></li>
+              <li><a href="#">Legal & terms</a></li>
+              <li><a href="#">Privacy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Crowned Crane Capital. All rights reserved.</span>
+        <div class="footer__bottom-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── App card toggle ──
+    (function(){
+      var card = document.getElementById('appCard');
+      var toggle = document.getElementById('appCardToggle');
+      if (card && toggle) {
+        toggle.addEventListener('click', function() {
+          var isOpen = card.classList.toggle('hero__app-card--open');
+          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+    })();
+
+    // ── QR Code generation ──
+    (function(){
+      var EXPO_URL = 'exp://192.168.1.73:8081';
+      var img = document.getElementById('qrImg');
+      if (!img) return;
+      // High-res image with quiet zone + high ECC for reliable scanning
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=4&ecc=H&format=png&data=' + encodeURIComponent(EXPO_URL);
+      img.onerror = function() {
+        // Fallback if API unreachable: show manual entry instructions
+        var box = document.getElementById('qrBox');
+        if (box) {
+          box.style.padding = '12px';
+          box.innerHTML = '<div style="text-align:center;font-family:var(--sans);font-size:11px;color:var(--ink-55);line-height:1.5;">' +
+            '<div style="margin-bottom:4px;">Open Expo Go &amp; enter:</div>' +
+            '<div style="font-family:var(--mono);font-size:10px;color:var(--ink);word-break:break-all;background:var(--ink-06);border-radius:6px;padding:6px 8px;">' + EXPO_URL + '</div></div>';
+        }
+      };
+    })();
+
+    // ── Nav scroll effect ──
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ── Dropdown mega-menu ──
+    const navWrap = document.getElementById('navWrap');
+    const overlay = document.getElementById('navOverlay');
+    const tabInvest = document.getElementById('tabInvest');
+    const tabVenture = document.getElementById('tabVenture');
+    const tabBusiness = document.getElementById('tabBusiness');
+    const panelInvest = document.getElementById('panelInvest');
+    const panelVenture = document.getElementById('panelVenture');
+    const panelBusiness = document.getElementById('panelBusiness');
+    const allTabs = [tabInvest, tabVenture, tabBusiness];
+    const allPanels = [panelInvest, panelVenture, panelBusiness];
+    let closeTimer = null;
+
+    function openPanel(panel, tab) {
+      clearTimeout(closeTimer);
+      allPanels.forEach(p => p.classList.remove('nav__dropdown--open'));
+      allTabs.forEach(t => t.classList.remove('nav__tab--active'));
+      panel.classList.add('nav__dropdown--open');
+      tab.classList.add('nav__tab--active');
+      overlay.classList.add('nav__overlay--visible');
+    }
+
+    function scheduleClose() {
+      closeTimer = setTimeout(() => {
+        allPanels.forEach(p => p.classList.remove('nav__dropdown--open'));
+        allTabs.forEach(t => t.classList.remove('nav__tab--active'));
+        overlay.classList.remove('nav__overlay--visible');
+      }, 150);
+    }
+
+    tabInvest.addEventListener('mouseenter', () => openPanel(panelInvest, tabInvest));
+    tabVenture.addEventListener('mouseenter', () => openPanel(panelVenture, tabVenture));
+    tabBusiness.addEventListener('mouseenter', () => openPanel(panelBusiness, tabBusiness));
+    tabInvest.addEventListener('click', () => openPanel(panelInvest, tabInvest));
+    tabVenture.addEventListener('click', () => openPanel(panelVenture, tabVenture));
+    tabBusiness.addEventListener('click', () => openPanel(panelBusiness, tabBusiness));
+
+    allPanels.forEach(p => {
+      p.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+      p.addEventListener('mouseleave', scheduleClose);
+    });
+
+    navWrap.addEventListener('mouseleave', scheduleClose);
+    overlay.addEventListener('mouseenter', scheduleClose);
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => observer.observe(el));
+  </script>
+
+</body>
+</html>
